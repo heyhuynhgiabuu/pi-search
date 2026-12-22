@@ -10,6 +10,7 @@ import {
 	normalizeExaParams,
 } from "../exa/params.js";
 import { fetchSearchResultUrlsInBackground } from "../fetch/search-content.js";
+import { renderWebsearchOutput } from "../search/format.js";
 import { runWebsearchQueries } from "../search/run-websearch.js";
 import type { ExaQueryRun, ResolvedConfig, ToolDetails } from "../types.js";
 import { renderToolCall, renderWebsearchResult } from "./render.js";
@@ -136,7 +137,7 @@ export function createWebsearchTool(pi: ExtensionAPI, config: ResolvedConfig): T
 					includeContentNote = `\n\n---\nFetching full content for ${slice.length} URL(s) in background. Use get_fetch_content with list=true shortly.`;
 				}
 
-				const text = `${renderOutput(queryRuns)}${includeContentNote}`.trim();
+				const text = `${renderWebsearchOutput(queryRuns)}${includeContentNote}`.trim();
 
 				return {
 					content: [{ type: "text", text }],
@@ -156,30 +157,4 @@ export function createWebsearchTool(pi: ExtensionAPI, config: ResolvedConfig): T
 		renderCall: renderToolCall("websearch"),
 		renderResult: renderWebsearchResult,
 	};
-}
-
-function renderOutput(runs: ExaQueryRun[]): string {
-	const sections: string[] = [];
-
-	for (const run of runs) {
-		sections.push(`## Query: ${run.query}`);
-
-		if (run.results.length === 0) {
-			sections.push("No results.");
-			continue;
-		}
-
-		for (const [i, r] of run.results.entries()) {
-			const highlight = r.highlights[0] ?? r.summary ?? r.text ?? "";
-			sections.push(`${i + 1}. **${r.title}**`);
-			sections.push(`   ${r.url}`);
-
-			if (r.publishedDate) sections.push(`   Published: ${r.publishedDate}`);
-
-			if (highlight) sections.push(`   ${highlight}`);
-			sections.push("");
-		}
-	}
-
-	return sections.join("\n").trim();
 }

@@ -3,6 +3,7 @@ import { createExaRestClient, normalizeExaResults } from "../exa/client.js";
 import { parseExaMcpTextToResults } from "../exa/mcp-blocks.js";
 import type { normalizeExaParams } from "../exa/params.js";
 import { dedupeCitations, extractCitationsFromMcpText } from "../tools/citations.js";
+import { createDefaultMcpClient } from "../mcp/client.js";
 import type { ResolvedConfig, ToolDetails } from "../types.js";
 import { braveWebSearch } from "./brave.js";
 import { parallelWebSearch } from "./parallel.js";
@@ -141,7 +142,6 @@ async function runExaMcp(
 	onUpdate: Parameters<typeof runWebsearchQueries>[3],
 	timeoutMs: number,
 ): Promise<WebsearchQueryRun[]> {
-	const { createDefaultMcpClient } = await import("../mcp/client.js");
 	const client = createDefaultMcpClient();
 	const names = await client.listToolNames("exa");
 	const toolName = pickWebsearchToolName(names);

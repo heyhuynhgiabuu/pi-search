@@ -22,11 +22,15 @@
 	},
 	"files": [
 		"dist",
+		"roam",
 		"README.md",
 		"CHANGELOG.md",
 		"LICENSE"
 	],
 	"type": "module",
+	"exports": {
+		"./roam/contract": "./roam/contract.ts"
+	},
 	"publishConfig": {
 		"access": "public"
 	},
@@ -38,13 +42,14 @@
 		"typecheck": "tsc --noEmit",
 		"test": "vitest --run --coverage",
 		"test:watch": "vitest",
-		"check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+		"check": "npm run format:check && npm run lint && npm run typecheck && node roam/scripts/version.mjs --check && npm run test",
 		"build": "tsc",
 		"prepublishOnly": "npm run check && npm run build",
 		"release:dry-run": "npm publish --dry-run",
 		"changeset": "changeset",
-		"version-packages": "changeset version",
-		"release": "changeset publish"
+		"version-packages": "changeset version && node roam/scripts/version.mjs",
+		"release": "changeset publish",
+		"test:roam": "bash roam/scripts/test.sh"
 	},
 	"dependencies": {
 		"@earendil-works/pi-schema": "^1.6.1",
@@ -69,10 +74,25 @@
 	},
 	"peerDependencies": {
 		"@earendil-works/pi-coding-agent": "*",
+		"@earendil-works/pi-roam": "^1.10.0",
 		"@earendil-works/pi-tui": "*"
+	},
+	"peerDependenciesMeta": {
+		"@earendil-works/pi-roam": {
+			"optional": true
+		}
 	},
 	"engines": {
 		"node": ">=22.0.0"
+	},
+	"chord": {
+		"plugins": [
+			"roam"
+		],
+		"external": [
+			"unpdf",
+			"linkedom"
+		]
 	},
 	"pi": {
 		"extensions": [

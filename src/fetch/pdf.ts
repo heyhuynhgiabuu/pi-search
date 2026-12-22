@@ -1,3 +1,4 @@
+import { extractText, getDocumentProxy } from "unpdf";
 import { fetchError } from "./errors.js";
 
 const MAX_PDF_BYTES = 25 * 1024 * 1024;
@@ -13,7 +14,6 @@ export async function extractPdfTextFromBytes(
 		});
 	}
 
-	const { extractText, getDocumentProxy } = await import("unpdf");
 	const pdf = await getDocumentProxy(new Uint8Array(buffer));
 	const { totalPages, text } = await extractText(pdf, { mergePages: true });
 	const merged = Array.isArray(text) ? text.join("\n\n") : String(text ?? "");

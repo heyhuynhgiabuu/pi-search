@@ -23,6 +23,21 @@ That's it. No API key required.
 
 If you also use [pi-web-access](https://github.com/nicobailon/pi-web-access), see [Coexistence with pi-web-access](#coexistence-with-pi-web-access) below.
 
+## Pi Roam
+
+The same package is also a [Pi Roam](https://pi.dev/roam) plugin repository (`roam/`, plugin name `work.search`). It
+gives Roam's agents `websearch` and `web_fetch` (namespace `work__search__tools`), built from this extension's HTTP
+modules and reading the same `~/.pi/pi-search.json` and keys. In Roam, Settings shows one switch per tool. The other
+six tools, `includeContent` and the stored fetch content are not ported.
+
+```bash
+# from a checkout (before a release includes roam/); the published package works the same way
+npm install && npm run build
+pi-roam plugin install <path to your pi-search checkout>
+```
+
+See [roam/README.md](roam/README.md) for how the tools work and how to run their tests.
+
 ## Tools
 
 | Tool                | Purpose                             | When to use                                                                                                                                               |

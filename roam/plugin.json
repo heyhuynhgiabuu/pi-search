@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "work.search",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"title": "Web search",
 	"description": "Web search and page fetching tools for Pi Roam's agents, using the same pi-search config, keys and providers as the Pi CLI extension.",
 	"icon": "search",
